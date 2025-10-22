@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre o que sinto e o que não sei dizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Playfair Display', serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    background: linear-gradient(120deg, #ffb6b9, #ffe0ac, #fcd5ce);
+    animation: backgroundShift 20s ease infinite alternate;
+    color: #3b1f1f;
+  }
+
+  @keyframes backgroundShift {
+    0% { background: linear-gradient(120deg, #ffb6b9, #ffe0ac, #fcd5ce); }
+    50% { background: linear-gradient(120deg, #ffc3a0, #ffeb99, #fcd1d1); }
+    100% { background: linear-gradient(120deg, #ffb6b9, #ffe0ac, #fcd5ce); }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 60px 50px;
+    border-radius: 35px;
+    max-width: 800px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 50px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 35px;
+    color: #6b0f1a;
+  }
+
+  p {
+    font-size: 1.45rem;
+    line-height: 2.1;
+    margin-bottom: 25px;
+  }
+
+  .credit {
+    margin-top: 40px;
+    font-size: 1.1rem;
+    color: rgba(59,31,31,0.7);
+    font-style: italic;
+  }
+
+  /* Flores flutuantes */
+  .flower {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-size: cover;
+    opacity: 0.9;
+    animation: floatFlower linear infinite;
+  }
+
+  @keyframes floatFlower {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); }
+    50% { transform: translateY(50vh) translateX(50px) rotate(180deg); }
+    100% { transform: translateY(-50px) translateX(-20px) rotate(360deg); }
+  }
+
+  /* Brilho nas flores */
+  .flower::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+  }
+
+  /* Efeito digitação */
+  .typed-text {
+    border-right: 2px solid #6b0f1a;
+    white-space: pre-wrap;
+    overflow: hidden;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Música de fundo -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-acousticbreeze.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Flores flutuantes: tulipas e lírios -->
+<div class="flower" style="left:5%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Tulip_flower_white.svg/1200px-Tulip_flower_white.svg.png'); animation-duration:22s;"></div>
+<div class="flower" style="left:15%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Lilium_bulbiferum_sparkling_white.png/800px-Lilium_bulbiferum_sparkling_white.png'); animation-duration:25s;"></div>
+<div class="flower" style="left:25%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Tulip_flower_white.svg/1200px-Tulip_flower_white.svg.png'); animation-duration:28s;"></div>
+<div class="flower" style="left:35%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Lilium_bulbiferum_sparkling_white.png/800px-Lilium_bulbiferum_sparkling_white.png'); animation-duration:30s;"></div>
+<div class="flower" style="left:45%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Tulip_flower_white.svg/1200px-Tulip_flower_white.svg.png'); animation-duration:32s;"></div>
+<div class="flower" style="left:55%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Lilium_bulbiferum_sparkling_white.png/800px-Lilium_bulbiferum_sparkling_white.png'); animation-duration:26s;"></div>
+<div class="flower" style="left:65%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Tulip_flower_white.svg/1200px-Tulip_flower_white.svg.png'); animation-duration:28s;"></div>
+<div class="flower" style="left:75%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Lilium_bulbiferum_sparkling_white.png/800px-Lilium_bulbiferum_sparkling_white.png'); animation-duration:30s;"></div>
+<div class="flower" style="left:85%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Tulip_flower_white.svg/1200px-Tulip_flower_white.svg.png'); animation-duration:33s;"></div>
+<div class="flower" style="left:95%; background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Lilium_bulbiferum_sparkling_white.png/800px-Lilium_bulbiferum_sparkling_white.png'); animation-duration:35s;"></div>
+
+<!-- Carta -->
+<div class="card">
+  <h1>Entre o que sinto e o que não sei dizer</h1>
+  <p class="typed-text" id="letter"></p>
+  <div class="credit">— Para Pyetra, com carinho, Zidane</div>
+</div>
+
+<script>
+const text = `Tem algo em ti que eu não sei explicar — e talvez nem queira.
+É como se tua presença deixasse o mundo mais leve,
+como se cada palavra tua tivesse o poder de acalmar até os dias mais pesados.
+
+Às vezes eu fico pensando…
+como teria sido se eu não tivesse mandado mensagem naquele dia?
+Talvez tudo continuasse igual — os dias passando um atrás do outro,
+todos parecendo os mesmos, sem cor, sem motivo,
+só o silêncio e o vazio de quem vive esperando o próximo amanhecer.
+
+Mas eu mandei.
+E foi aí que tudo começou a mudar.
+Tua risada virou som de calma, tua voz virou abrigo,
+e teu jeito — tão teu — virou meu ponto de paz no meio do caos.
+
+Não sei se foi destino, sorte ou só um acaso bonito,
+mas tu fez meus dias ganharem sentido.
+E por mais que eu tente explicar o que sinto,
+nenhuma palavra parece suficiente.
+
+É como se tu tivesse entrado na minha vida com uma delicadeza que nem o tempo entende.
+Sem prometer nada, foi ficando — e o espaço que tu ocupou hoje não dá pra medir.
+Talvez o que eu mais goste em tudo isso
+é a forma como tu me faz sentir que o simples é bonito,
+que estar perto é o suficiente,
+e que, às vezes, o coração entende antes da razão.
+
+Tu és a calma depois da tempestade,
+e a razão pela qual eu não quero mais voltar a ser quem eu era antes de te conhecer.`;
+
+let i = 0;
+const speed = 25;
+const letterEl = document.getElementById("letter");
+
+function typeWriter() {
+  if(i < text.length){
+    letterEl.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+
+window.onload = typeWriter;
+</script>
+
+</body>
+</html>
